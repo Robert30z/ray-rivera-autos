@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Raymond Rivera | Tu vendedor de autos</title>
+<meta name="description" content="Raymond Rivera te ayuda a escoger tu próximo auto en Puerto Rico: nuevo o usado, trade-in y financiamiento explicado número por número.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='14' width='52' height='36' rx='9' fill='%23C8102E'/%3E%3Ccircle cx='17' cy='32' r='5' fill='%23EBECEE'/%3E%3Ctext x='38' y='40' font-family='Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%23EBECEE'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700;9..40,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#EBECEE; --papel:#FFFFFF; --tinta:#16181B; --tinta-2:#4A4D52; --linea:#D9DBDF; --grafito:#24272C;
+  --cobre:#C8102E; --cobre-texto:#A50D25; --cobre-boton:#C8102E; --wa:#1FA855; --wa-boton:#167D40;
+  --radio:14px; --ancho:1280px;
+  --display:"DM Sans","Segoe UI",system-ui,sans-serif; --cuerpo:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--tinta);font:400 17px/1.6 var(--cuerpo);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobre);outline-offset:3px;border-radius:6px}
+.envase{width:min(var(--ancho),100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.95;text-transform:uppercase}
+.ceja{font:700 12px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--cobre-texto)}
+
+/* menu en pildora */
+.menu{position:sticky;top:14px;z-index:20;margin-top:14px}
+.menu .envase{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--papel);border-radius:999px;padding:10px 12px 10px 22px;box-shadow:0 10px 30px rgba(23,24,26,.08)}
+.marca{font:800 19px/1 var(--display);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.marca i{width:30px;height:20px;border-radius:6px;background:var(--cobre);position:relative;display:inline-block}
+.marca i::before{content:"";position:absolute;left:5px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--papel)}
+.menu nav{display:flex;gap:26px}
+.menu nav a{font:600 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--tinta-2);padding:16px 0;display:inline-block}
+.menu nav a:hover{color:var(--tinta)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:10px;font:700 14px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.boton.lleno{background:var(--cobre-boton);color:#fff}
+.boton.lleno:hover{background:#A50D25}
+.boton.linea{border-color:var(--tinta);color:var(--tinta);background:transparent}
+.boton.linea:hover{background:var(--tinta);color:var(--fondo)}
+.menu .boton{min-height:44px;border-radius:999px;padding:0 20px;font-size:13px}
+
+/* hero */
+.hero{padding:64px 0 56px}
+.hero .envase{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(52px,7.4vw,112px)}
+.hero h1 span{color:var(--cobre)}
+.hero p.lead{margin:28px 0 34px;max-width:34ch;font-size:19px;color:var(--tinta-2)}
+.acciones{display:flex;flex-wrap:wrap;gap:14px}
+.foto{aspect-ratio:4/5;border-radius:24px;overflow:hidden;position:relative;
+  background:radial-gradient(120% 80% at 70% 20%,#D9D6CF 0%,#B9B5AC 45%,#8F8A80 100%)}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.foto-sobre{border-radius:24px;overflow:hidden;aspect-ratio:4/5}
+.foto-sobre img{width:100%;height:100%;object-fit:cover}
+.sobre .promesas{margin-top:30px}
+.banda{position:relative;height:min(70vh,640px);overflow:hidden;background:var(--grafito)}
+.banda img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.banda::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,13,.82) 0%,rgba(10,11,13,.35) 45%,rgba(10,11,13,0) 70%)}
+.banda figcaption{z-index:1}
+.banda figcaption{position:absolute;left:max(16px,calc((100% - var(--ancho))/2));bottom:36px;max-width:16ch;font:800 clamp(34px,4.6vw,64px)/.95 var(--display);letter-spacing:-.035em;text-transform:uppercase;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+
+/* cinta */
+.cinta{border-block:1px solid var(--linea);background:var(--papel);overflow:hidden}
+.cinta-pista{display:flex;width:max-content;animation:correr 38s linear infinite}
+.cinta ul{display:flex;list-style:none}
+.cinta li{font:800 clamp(18px,2vw,24px)/1 var(--display);letter-spacing:-.02em;text-transform:uppercase;padding:24px 28px;display:flex;align-items:center;gap:56px;white-space:nowrap}
+.cinta li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--cobre)}
+@keyframes correr{to{transform:translateX(-50%)}}
+
+section{padding:104px 0}
+.cabeza{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px;flex-wrap:wrap}
+.cabeza h2{font-size:clamp(40px,5vw,72px);max-width:14ch}
+.cabeza p{max-width:42ch;color:var(--tinta-2)}
+
+/* sobre mi */
+.sobre .envase{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.sobre h2{font-size:clamp(40px,5vw,72px)}
+.sobre p{color:var(--tinta-2);margin-top:20px;max-width:52ch}
+.promesas{display:grid;gap:14px}
+.promesa{background:var(--papel);border-radius:var(--radio);padding:24px 26px;border:1px solid var(--linea)}
+.promesa h3{font-size:22px;letter-spacing:-.02em;text-transform:none;line-height:1.15}
+.promesa p{margin-top:8px;font-size:16px}
+
+/* proceso: etiquetas de llave */
+.proceso{background:var(--grafito);color:#fff}
+.proceso .cabeza p{color:#C9CCD1}
+.pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;list-style:none;counter-reset:paso}
+.paso{background:#2F3238;border-radius:var(--radio);padding:22px 22px 26px;position:relative}
+.llave{display:inline-flex;align-items:center;gap:12px;background:var(--cobre-boton);color:#fff;border-radius:10px 22px 22px 10px;padding:9px 18px 9px 12px;font:800 15px/1 var(--display);letter-spacing:.08em;margin-bottom:26px;position:relative}
+.llave::before{content:"";width:12px;height:12px;border-radius:50%;background:#2F3238;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
+.llave::after{content:"";position:absolute;left:-14px;top:50%;width:20px;height:20px;margin-top:-10px;border:3px solid #8B8680;border-radius:50%;clip-path:inset(0 50% 0 0)}
+.paso h3{font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.paso p{margin-top:10px;font-size:15.5px;color:#C9CCD1}
+
+/* que busco */
+.opciones{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.opcion{background:var(--papel);border-radius:var(--radio);padding:34px;border:1px solid var(--linea);display:flex;flex-direction:column;gap:12px}
+.opcion h3{font-size:clamp(28px,3vw,40px)}
+.opcion p{color:var(--tinta-2);max-width:46ch}
+.nota{margin-top:22px;font-size:14px;color:var(--tinta-2)}
+
+/* contacto */
+.contacto .envase{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contacto h2{font-size:clamp(44px,6vw,88px)}
+.contacto h2 span{color:var(--cobre)}
+.contacto .lead{margin-top:22px;color:var(--tinta-2);max-width:38ch}
+form{background:var(--papel);border-radius:20px;padding:30px;display:grid;gap:16px;border:1px solid var(--linea)}
+label{display:grid;gap:7px;font:700 12px/1 var(--display);letter-spacing:.14em;text-transform:uppercase}
+input,select,textarea{font:500 17px/1.4 var(--cuerpo);color:var(--tinta);background:#FFFFFF;border:1.5px solid #80858E;border-radius:10px;padding:13px 14px;min-height:50px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--cobre)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cobre);outline-offset:2px}
+.error{color:var(--cobre-texto);font-weight:600;font-size:15px;min-height:1em}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .boton{width:100%;background:var(--wa-boton);color:#fff}
+form small{color:var(--tinta-2);font-size:13px}
+
+footer{border-top:1px solid var(--linea);padding:34px 0 110px;font-size:14px;color:var(--tinta-2)}
+footer .envase{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a{display:inline-block;padding:12px 0}
+
+.wa-flota{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(31,168,85,.35)}
+.wa-flota svg{width:30px;height:30px;fill:#fff}
+
+@media (max-width:1100px){.pasos{grid-template-columns:repeat(2,1fr)}.pasos .paso:last-child{grid-column:1/-1}}
+@media (max-width:900px){
+  .menu nav{display:none}
+  .hero .envase,.sobre .envase,.contacto .envase{grid-template-columns:1fr}
+  .foto-sobre{order:2}
+  .hero{padding-top:36px}
+  .foto{aspect-ratio:4/4.4}
+  section{padding:72px 0}
+  .opciones{grid-template-columns:1fr}
+}
+@media (max-width:560px){.pasos{grid-template-columns:1fr}.dos{grid-template-columns:1fr}.menu .boton span{display:none}.hero p.lead{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.cinta-pista{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="menu">
+  <div class="envase">
+    <a class="marca" href="#inicio"><i aria-hidden="true"></i>Raymond Rivera</a>
+    <nav aria-label="Secciones">
+      <a href="#sobre">Sobre mí</a><a href="#proceso">Cómo compramos</a><a href="#opciones">Qué te busco</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="boton lleno" href="https://wa.me/17876881096" rel="noopener">Escríbeme <span>por WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="envase">
+      <div>
+        <p class="ceja">Vendedor de autos · Puerto Rico</p>
+        <h1 id="titulo" style="margin-top:18px">Tu próximo carro, <span>con alguien que te habla claro.</span></h1>
+        <p class="lead">Soy Raymond. Te ayudo a escoger el auto que te conviene, te explico cada número del financiamiento y te acompaño hasta que te lo llevas.</p>
+        <div class="acciones">
+          <a class="boton lleno" href="#contacto">Cuéntame qué buscas</a>
+          <a class="boton linea" href="#proceso">Cómo trabajo</a>
+        </div>
+      </div>
+      <div class="foto"><img src="foto-portada.jpg" alt="Raymond Rivera en un salón de exhibición junto a una SUV blanca" width="1100" height="1375" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta-pista">
+      <ul><li>Auto nuevo</li><li>Auto usado</li><li>Trade-in</li><li>Financiamiento claro</li><li>Prueba de manejo</li><li>Atención por WhatsApp</li></ul>
+      <ul><li>Auto nuevo</li><li>Auto usado</li><li>Trade-in</li><li>Financiamiento claro</li><li>Prueba de manejo</li><li>Atención por WhatsApp</li></ul>
+    </div>
+  </div>
+
+  <section class="sobre" id="sobre" aria-labelledby="t-sobre">
+    <div class="envase">
+      <figure class="foto-sobre"><img src="foto-charla.jpg" alt="Raymond dando una charla de ventas" width="505" height="631" loading="lazy"></figure>
+      <div>
+        <p class="ceja">Sobre mí</p>
+        <h2 id="t-sobre" style="margin-top:16px">Comprar carro no tiene que ser un dolor de cabeza.</h2>
+        <p>Me dedico a las ventas y a enseñar ventas. Comprar carro es de las compras más grandes que uno hace. Mi trabajo es que llegues sabiendo qué hay, cuánto cuesta y qué te conviene, sin presión y sin sorpresas el día de firmar.</p>
+        <div class="promesas">
+        <div class="promesa"><h3>Te contesto yo, no un sistema.</h3><p>Me escribes por WhatsApp y hablas directo conmigo de principio a fin.</p></div>
+        <div class="promesa"><h3>Números en la mesa.</h3><p>Precio, pronto, pago mensual y término: te los explico antes de que firmes nada.</p></div>
+        <div class="promesa"><h3>Si no te conviene, te lo digo.</h3><p>Prefiero que vuelvas contento a venderte algo que no te sirve.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proceso" id="proceso" aria-labelledby="t-proceso">
+    <div class="envase">
+      <div class="cabeza">
+        <h2 id="t-proceso">Cómo compramos tu carro</h2>
+        <p>Cinco pasos, en este orden. Tú decides el ritmo y en cada uno sabes lo que sigue.</p>
+      </div>
+      <ol class="pasos">
+        <li class="paso"><span class="llave">01</span><h3>Me cuentas</h3><p>Qué carro buscas, para qué lo usas y cuánto quieres pagar al mes.</p></li>
+        <li class="paso"><span class="llave">02</span><h3>Te busco opciones</h3><p>Te mando por WhatsApp las unidades que cuadran, con fotos y precio.</p></li>
+        <li class="paso"><span class="llave">03</span><h3>Lo pruebas</h3><p>Coordinamos la prueba de manejo para el día que mejor te funcione.</p></li>
+        <li class="paso"><span class="llave">04</span><h3>Los números</h3><p>Trade-in, pronto y financiamiento, explicados línea por línea antes de firmar.</p></li>
+        <li class="paso"><span class="llave">05</span><h3>Te lo llevas</h3><p>Te entrego el carro y te explico todo lo que trae. Después sigo a la orden.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="opciones" aria-labelledby="t-opciones">
+    <div class="envase">
+      <div class="cabeza">
+        <h2 id="t-opciones">Qué te puedo buscar</h2>
+        <p>Dime lo que necesitas y te digo con honestidad qué hay disponible.</p>
+      </div>
+      <div class="opciones">
+        <article class="opcion"><p class="ceja">Nuevo</p><h3>Auto nuevo</h3><p>Te digo qué modelos y colores hay disponibles y qué trae cada versión, sin rodeos.</p></article>
+        <article class="opcion"><p class="ceja">Usado</p><h3>Auto usado</h3><p>Opciones con su historial y su millaje a la vista antes de que decidas.</p></article>
+        <article class="opcion"><p class="ceja">Trade-in</p><h3>Tu carro de ahora</h3><p>Lo tasamos y lo usamos como parte del pronto, si te conviene.</p></article>
+        <article class="opcion"><p class="ceja">Financiamiento</p><h3>Pagos que entiendes</h3><p>Te explico el pago mensual, el término y el interés. La aprobación depende del banco y de tu crédito.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <figure class="banda"><img src="foto-x6.jpg" alt="Raymond junto a una SUV roja" loading="lazy" width="1400" height="1400"><figcaption>Nuevos y usados. Te busco el que te conviene.</figcaption></figure>
+
+  <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+    <div class="envase">
+      <div>
+        <p class="ceja">Contacto</p>
+        <h2 id="t-contacto" style="margin-top:16px">Cuéntame <span>qué buscas.</span></h2>
+        <p class="lead">Llena esto y se abre WhatsApp con tu mensaje listo. Te contesto yo.</p>
+      </div>
+      <form id="forma" action="https://wa.me/17876881096" method="get" novalidate>
+        <div class="dos">
+          <label>Nombre<input name="nombre" autocomplete="given-name" required></label>
+          <label>Pueblo<input name="pueblo" autocomplete="address-level2"></label>
+        </div>
+        <label>Qué buscas
+          <select name="tipo"><option>Auto nuevo</option><option>Auto usado</option><option>Todavía no sé</option></select>
+        </label>
+        <label>Tienes carro para trade-in
+          <select name="trade"><option>No</option><option>Sí</option></select>
+        </label>
+        <label>Detalles (modelo, presupuesto, pago al mes)<textarea name="detalle"></textarea></label>
+        <p class="error" id="error" role="alert"></p>
+        <button class="boton" type="submit">Mandar por WhatsApp</button>
+        <small>No guardo tus datos en esta página: el mensaje sale directo a mi WhatsApp.</small>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envase">
+    <span>© 2026 Raymond Rivera</span>
+    <span><a href="https://www.instagram.com/ray_rivera1/" rel="noopener">Instagram @ray_rivera1</a> · <a href="https://wa.me/17876881096" rel="noopener">WhatsApp 787-688-1096</a></span>
+  </div>
+</footer>
+
+<a class="wa-flota" id="wa-flota" href="https://wa.me/17876881096" aria-label="Escribirle a Raymond por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+// Numero de Ray: va aqui cuando lo confirme (11 digitos con el 1, sin guiones)
+var WA = "17876881096";
+(function(){
+  try{
+    var f=document.getElementById('forma');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var d=new FormData(f);
+      var er=document.getElementById('error'); er.textContent='';
+      if(!String(d.get('nombre')||'').trim()){ er.textContent='Escribe tu nombre para que Ray sepa con quién habla.'; f.nombre.focus(); return; }
+      var t='Saludos Ray! Soy '+d.get('nombre')+(d.get('pueblo')?' de '+d.get('pueblo'):'')+'. Busco: '+d.get('tipo')+'. Trade-in: '+d.get('trade')+'.'+(d.get('detalle')?' '+d.get('detalle'):'');
+      if(!WA){ alert('Falta el WhatsApp de Ray en la pagina.'); return; }
+      var u='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+      var w=window.open(u,'_blank','noopener'); if(!w){ location.href=u; }
+    });
+    if(WA){ document.getElementById('wa-flota').href='https://wa.me/'+WA; }
+  }catch(err){ if(window.console){console.error(err);} }
+})();
+</script>
+</body>
+</html>
