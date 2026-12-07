@@ -1,0 +1,34 @@
+[
+  {
+    "id": "kia-ev9-blanca-20261207",
+    "estado": "nuevo",
+    "marca": "Kia",
+    "modelo": "EV9",
+    "anio": "",
+    "millaje": "",
+    "color": "blanca",
+    "precio": "",
+    "fotos": [
+      "fotos-inventario/g1.jpg"
+    ],
+    "notas": "Foto exterior tomada en el salón.",
+    "fecha_entrada": "2026-12-07",
+    "vendido": false
+  },
+  {
+    "id": "kia-ev3-arena-20261207",
+    "estado": "nuevo",
+    "marca": "Kia",
+    "modelo": "EV3",
+    "anio": "",
+    "millaje": "",
+    "color": "arena",
+    "precio": "",
+    "fotos": [
+      "fotos-inventario/g2.jpg"
+    ],
+    "notas": "Foto exterior tomada en el salón.",
+    "fecha_entrada": "2026-12-07",
+    "vendido": false
+  }
+]

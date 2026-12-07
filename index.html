@@ -6,11 +6,35 @@
 <meta name="robots" content="noindex">
 <title>Raymond Rivera | Tu vendedor de autos</title>
 <meta name="description" content="Raymond Rivera te ayuda a escoger tu próximo auto en Puerto Rico: nuevo o usado, trade-in y financiamiento explicado número por número.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='14' width='52' height='36' rx='9' fill='%23C8102E'/%3E%3Ccircle cx='17' cy='32' r='5' fill='%23EBECEE'/%3E%3Ctext x='38' y='40' font-family='Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%23EBECEE'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700;9..40,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PR">
+<meta property="og:title" content="Raymond Rivera | Tu vendedor de autos">
+<meta property="og:description" content="Autos nuevos y usados en Puerto Rico, con financiamiento explicado de forma clara.">
+<meta property="og:url" content="https://robert30z.github.io/ray-rivera-autos/">
+<meta property="og:image" content="https://robert30z.github.io/ray-rivera-autos/og-ray.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Raymond Rivera junto a una SUV y el mensaje Tu próximo carro, con alguien que te habla claro">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{
+  font-family:"DM Sans";
+  src:url("fonts/dm-sans-variable.woff2") format("woff2-variations"),url("fonts/dm-sans-variable.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Figtree";
+  src:url("fonts/figtree-variable.woff2") format("woff2-variations"),url("fonts/figtree-variable.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
 :root{
   --fondo:#EBECEE; --papel:#FFFFFF; --tinta:#16181B; --tinta-2:#4A4D52; --linea:#D9DBDF; --grafito:#24272C;
   --cobre:#C8102E; --cobre-texto:#A50D25; --cobre-boton:#C8102E; --wa:#1FA855; --wa-boton:#167D40;
@@ -19,7 +43,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--fondo);color:var(--tinta);font:400 17px/1.6 var(--cuerpo);-webkit-font-smoothing:antialiased}
+body{background:var(--fondo);color:var(--tinta);font:400 17px/1.6 var(--cuerpo);font-synthesis-weight:none;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cobre);outline-offset:3px;border-radius:6px}
@@ -102,6 +126,27 @@ section{padding:104px 0}
 .opcion p{color:var(--tinta-2);max-width:46ch}
 .nota{margin-top:22px;font-size:14px;color:var(--tinta-2)}
 
+/* inventario */
+.inventario{background:var(--papel);scroll-margin-top:100px}
+.inventario [hidden]{display:none!important}
+.inventario .cabeza{margin-bottom:26px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.filtro{min-height:44px;padding:0 20px;border:1.5px solid var(--linea);border-radius:999px;background:var(--fondo);color:var(--tinta);font:700 13px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.filtro:hover,.filtro[aria-pressed="true"]{border-color:var(--tinta);background:var(--tinta);color:var(--papel)}
+.inventario-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vehiculo{min-width:0;overflow:hidden;border:1px solid var(--linea);border-radius:var(--radio);background:var(--fondo)}
+.vehiculo-foto{aspect-ratio:4/3;overflow:hidden;background:#D9DBDF}
+.vehiculo-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 66%}
+.vehiculo-cuerpo{padding:24px;display:grid;gap:16px}
+.vehiculo-estado{width:max-content;border-radius:999px;background:var(--papel);border:1px solid var(--linea);padding:7px 11px;font:700 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-2)}
+.vehiculo h3{font-size:clamp(26px,3vw,38px);line-height:1;overflow-wrap:anywhere}
+.vehiculo-datos{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--tinta-2);font-size:15px}
+.vehiculo-precio{font:800 20px/1.2 var(--display);color:var(--cobre-texto)}
+.vehiculo .boton{width:100%}
+.inventario-vacio{border:1px solid var(--linea);border-radius:var(--radio);background:var(--fondo);padding:36px;display:grid;justify-items:start;gap:14px}
+.inventario-vacio h3{font-size:clamp(28px,3.4vw,44px);line-height:1}
+.inventario-vacio p{color:var(--tinta-2);max-width:50ch}
+
 /* contacto */
 .contacto .envase{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .contacto h2{font-size:clamp(44px,6vw,88px)}
@@ -135,7 +180,8 @@ footer a{display:inline-block;padding:12px 0}
   section{padding:72px 0}
   .opciones{grid-template-columns:1fr}
 }
-@media (max-width:560px){.pasos{grid-template-columns:1fr}.dos{grid-template-columns:1fr}.menu .boton span{display:none}.hero p.lead{font-size:17px}}
+@media (max-width:700px){.inventario-lista{grid-template-columns:1fr}}
+@media (max-width:560px){.pasos{grid-template-columns:1fr}.dos{grid-template-columns:1fr}.menu .boton span{display:none}.hero p.lead{font-size:17px}.inventario-vacio{padding:26px 22px}}
 @media (prefers-reduced-motion:reduce){.cinta-pista{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -144,7 +190,7 @@ footer a{display:inline-block;padding:12px 0}
   <div class="envase">
     <a class="marca" href="#inicio"><i aria-hidden="true"></i>Raymond Rivera</a>
     <nav aria-label="Secciones">
-      <a href="#sobre">Sobre mí</a><a href="#proceso">Cómo compramos</a><a href="#opciones">Qué te busco</a><a href="#contacto">Contacto</a>
+      <a href="#sobre">Sobre mí</a><a href="#proceso">Cómo compramos</a><a href="#opciones">Qué te busco</a><a href="#inventario">Inventario</a><a href="#contacto">Contacto</a>
     </nav>
     <a class="boton lleno" href="https://wa.me/17876881096" rel="noopener">Escríbeme <span>por WhatsApp</span></a>
   </div>
@@ -220,6 +266,26 @@ footer a{display:inline-block;padding:12px 0}
     </div>
   </section>
 
+  <section class="inventario" id="inventario" aria-labelledby="t-inventario">
+    <div class="envase">
+      <div class="cabeza">
+        <h2 id="t-inventario">Inventario</h2>
+        <p>Estos son algunos de los autos que puedo ayudarte a consultar. Pregúntame por el que te guste.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar inventario">
+        <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button class="filtro" type="button" data-filtro="nuevo" aria-pressed="false">Nuevo</button>
+        <button class="filtro" type="button" data-filtro="usado" aria-pressed="false">Usado</button>
+      </div>
+      <div class="inventario-lista" id="inventario-lista" aria-live="polite" hidden></div>
+      <div class="inventario-vacio" id="inventario-vacio">
+        <h3>Escríbeme y te digo qué hay hoy</h3>
+        <p>El inventario cambia. Dime qué estás buscando y te contesto por WhatsApp.</p>
+        <a class="boton lleno" href="https://wa.me/17876881096?text=Hola%20Ray%2C%20%C2%BFqu%C3%A9%20autos%20tienes%20disponibles%20hoy%3F" rel="noopener">Preguntar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
 
   <section class="contacto" id="contacto" aria-labelledby="t-contacto">
     <div class="envase">
@@ -277,6 +343,98 @@ var WA = "17876881096";
     });
     if(WA){ document.getElementById('wa-flota').href='https://wa.me/'+WA; }
   }catch(err){ if(window.console){console.error(err);} }
+})();
+
+(function(){
+  var lista=document.getElementById('inventario-lista');
+  var vacio=document.getElementById('inventario-vacio');
+  var filtros=Array.prototype.slice.call(document.querySelectorAll('[data-filtro]'));
+  var inventario=[];
+  var filtroActual='todos';
+  var DIA=24*60*60*1000;
+
+  function estaVigente(auto){
+    if(auto.vendido===true){ return false; }
+    var entrada=Date.parse(String(auto.fecha_entrada||'')+'T00:00:00');
+    if(!Number.isFinite(entrada)){ return false; }
+    return Date.now()-entrada<=45*DIA;
+  }
+
+  function textoVehiculo(auto){
+    return [auto.anio,auto.marca,auto.modelo].filter(Boolean).join(' ');
+  }
+
+  function crearVehiculo(auto){
+    var articulo=document.createElement('article');
+    articulo.className='vehiculo';
+
+    var figura=document.createElement('div');
+    figura.className='vehiculo-foto';
+    var imagen=document.createElement('img');
+    imagen.src=auto.fotos[0];
+    imagen.alt=[auto.marca,auto.modelo,auto.color,'en el salón'].filter(Boolean).join(' ');
+    imagen.width=960;
+    imagen.height=1280;
+    imagen.loading='lazy';
+    figura.appendChild(imagen);
+
+    var cuerpo=document.createElement('div');
+    cuerpo.className='vehiculo-cuerpo';
+    var estado=document.createElement('span');
+    estado.className='vehiculo-estado';
+    estado.textContent=auto.estado;
+    var titulo=document.createElement('h3');
+    titulo.textContent=textoVehiculo(auto);
+    var datos=document.createElement('div');
+    datos.className='vehiculo-datos';
+    if(auto.color){ var color=document.createElement('span'); color.textContent='Color: '+auto.color; datos.appendChild(color); }
+    if(auto.millaje){ var millaje=document.createElement('span'); millaje.textContent='Millaje: '+auto.millaje; datos.appendChild(millaje); }
+    var precio=document.createElement('p');
+    precio.className='vehiculo-precio';
+    precio.textContent=auto.precio||'Pregúntame el precio';
+    var enlace=document.createElement('a');
+    enlace.className='boton lleno';
+    enlace.href='https://wa.me/17876881096?text='+encodeURIComponent('Hola Ray, me interesa el '+textoVehiculo(auto)+' que vi en tu página');
+    enlace.rel='noopener';
+    enlace.textContent='Preguntar por este auto';
+
+    cuerpo.appendChild(estado);
+    cuerpo.appendChild(titulo);
+    if(datos.childNodes.length){ cuerpo.appendChild(datos); }
+    cuerpo.appendChild(precio);
+    cuerpo.appendChild(enlace);
+    articulo.appendChild(figura);
+    articulo.appendChild(cuerpo);
+    return articulo;
+  }
+
+  function pintar(){
+    var visibles=inventario.filter(function(auto){ return filtroActual==='todos'||auto.estado===filtroActual; });
+    lista.replaceChildren();
+    if(!visibles.length){ lista.hidden=true; vacio.hidden=false; return; }
+    visibles.forEach(function(auto){ lista.appendChild(crearVehiculo(auto)); });
+    vacio.hidden=true;
+    lista.hidden=false;
+  }
+
+  filtros.forEach(function(boton){
+    boton.addEventListener('click',function(){
+      filtroActual=boton.dataset.filtro;
+      filtros.forEach(function(item){ item.setAttribute('aria-pressed',String(item===boton)); });
+      pintar();
+    });
+  });
+
+  fetch('inventario.json',{cache:'no-store'})
+    .then(function(respuesta){ if(!respuesta.ok){ throw new Error('Inventario no disponible'); } return respuesta.json(); })
+    .then(function(datos){
+      if(!Array.isArray(datos)){ throw new Error('Formato de inventario inválido'); }
+      inventario=datos.filter(function(auto){
+        return auto&&estaVigente(auto)&&(auto.estado==='nuevo'||auto.estado==='usado')&&Array.isArray(auto.fotos)&&auto.fotos.length>0;
+      });
+      pintar();
+    })
+    .catch(function(error){ if(window.console){ console.error(error); } });
 })();
 </script>
 </body>
