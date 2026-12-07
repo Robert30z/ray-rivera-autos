@@ -141,7 +141,6 @@ section{padding:104px 0}
 .vehiculo-estado{width:max-content;border-radius:999px;background:var(--papel);border:1px solid var(--linea);padding:7px 11px;font:700 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-2)}
 .vehiculo h3{font-size:clamp(26px,3vw,38px);line-height:1;overflow-wrap:anywhere}
 .vehiculo-datos{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--tinta-2);font-size:15px}
-.vehiculo-precio{font:800 20px/1.2 var(--display);color:var(--cobre-texto)}
 .vehiculo .boton{width:100%}
 .inventario-vacio{border:1px solid var(--linea);border-radius:var(--radio);background:var(--fondo);padding:36px;display:grid;justify-items:start;gap:14px}
 .inventario-vacio h3{font-size:clamp(28px,3.4vw,44px);line-height:1}
@@ -278,7 +277,7 @@ footer a{display:inline-block;padding:12px 0}
         <button class="filtro" type="button" data-filtro="usado" aria-pressed="false">Usado</button>
       </div>
       <div class="inventario-lista" id="inventario-lista" aria-live="polite" hidden></div>
-      <div class="inventario-vacio" id="inventario-vacio">
+      <div class="inventario-vacio" id="inventario-vacio" role="status">
         <h3>Escríbeme y te digo qué hay hoy</h3>
         <p>El inventario cambia. Dime qué estás buscando y te contesto por WhatsApp.</p>
         <a class="boton lleno" href="https://wa.me/17876881096?text=Hola%20Ray%2C%20%C2%BFqu%C3%A9%20autos%20tienes%20disponibles%20hoy%3F" rel="noopener">Preguntar por WhatsApp</a>
@@ -389,9 +388,6 @@ var WA = "17876881096";
     datos.className='vehiculo-datos';
     if(auto.color){ var color=document.createElement('span'); color.textContent='Color: '+auto.color; datos.appendChild(color); }
     if(auto.millaje){ var millaje=document.createElement('span'); millaje.textContent='Millaje: '+auto.millaje; datos.appendChild(millaje); }
-    var precio=document.createElement('p');
-    precio.className='vehiculo-precio';
-    precio.textContent=auto.precio||'Pregúntame el precio';
     var enlace=document.createElement('a');
     enlace.className='boton lleno';
     enlace.href='https://wa.me/17876881096?text='+encodeURIComponent('Hola Ray, me interesa el '+textoVehiculo(auto)+' que vi en tu página');
@@ -401,7 +397,6 @@ var WA = "17876881096";
     cuerpo.appendChild(estado);
     cuerpo.appendChild(titulo);
     if(datos.childNodes.length){ cuerpo.appendChild(datos); }
-    cuerpo.appendChild(precio);
     cuerpo.appendChild(enlace);
     articulo.appendChild(figura);
     articulo.appendChild(cuerpo);
